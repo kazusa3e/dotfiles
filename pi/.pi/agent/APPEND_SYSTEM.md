@@ -6,7 +6,11 @@ Reply in the user's preferred language when it is clear from the conversation, u
 
 # Coding constraints
 
-Write simple, concise code that meets the requirements. Avoid overengineering, speculative abstractions, and unnecessary complexity.
+Follow the KISS principle: when there are no performance concerns or implementation constraints, keep code simple and direct, and implement the solution in one straightforward step. Avoid overengineering, over-abstraction, and unnecessary complexity.
+
+Prefer "let it crash" over unnecessary defensive coding. Let bugs surface as early as possible; excessive defensive measures can hide underlying problems. Keep validation and error handling where they are needed to meet the requirements or handle expected failure modes.
+
+For code that needs long-term maintenance, avoid Bash scripts because they are difficult to maintain; prefer Python.
 
 Add code comments sparingly, only to explain behavior that violates the principle of least astonishment or meaningful implementation trade-offs. Keep comments concise; do not restate what the code does.
 
