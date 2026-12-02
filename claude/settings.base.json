@@ -45,6 +45,26 @@
           }
         ]
       }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "tty=$(ps -o tty= -p \"$PPID\" | tr -d ' '); if [ -c \"/dev/$tty\" ]; then printf '\\a' > \"/dev/$tty\"; fi"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "tty=$(ps -o tty= -p \"$PPID\" | tr -d ' '); if [ -c \"/dev/$tty\" ]; then printf '\\a' > \"/dev/$tty\"; fi"
+          }
+        ]
+      }
     ]
   },
   "statusLine": {
