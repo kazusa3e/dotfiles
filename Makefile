@@ -1,7 +1,7 @@
 os := $(shell uname -s)
 tmux_plugin_dir := ~/.tmux/plugins
 # app := zsh vim tmux starship git clangd lazygit alacritty yazi npm claude ccstatusline opencode
-app := zsh vim tmux starship git npm pi opencode lazygit yazi direnv claude ccstatusline
+app := zsh vim tmux starship git npm pi opencode lazygit yazi direnv claude ccstatusline atuin
 binaries := pid repostatus todo
 
 ifeq ($(os),Darwin)

@@ -46,8 +46,8 @@ path=($HOME/.local/bin $path)
 # pipenv
 export PIP_REQUIRE_VIRTUALENV=true
 
-# fzf
-try_eval fzf --zsh
+# fzf (leave history search to Atuin)
+FZF_CTRL_R_COMMAND='' try_eval fzf --zsh
 
 # zoxide
 try_eval zoxide init zsh --cmd j
@@ -87,6 +87,9 @@ try_source ~/.zshrc.local
 
 # envrc
 try_eval direnv hook zsh
+
+# atuin
+try_eval atuin init zsh --disable-ai --disable-up-arrow
 
 # Load plugins after widgets and hooks have been configured.
 for share in $plugin_dirs; do

@@ -1,0 +1,10 @@
+enter_accept = false
+keymap_mode = "vim-insert"
+auto_sync = false
+history_filter = ["^ "]
+
+[sync]
+records = true
+
+[ai]
+enabled = false
