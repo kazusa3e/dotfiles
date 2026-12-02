@@ -106,6 +106,7 @@ class JsonMergeTests(unittest.TestCase):
                 "opencode/cli.base.json", "opencode/opencode.base.json",
                 "opencode/.stow-local-ignore", "opencode/.config/opencode/.gitignore",
                 "opencode/.config/opencode/plugins/bell-notify/tui.ts",
+                "claude/settings.base.json",
             )
             for relative in files:
                 destination = repo / relative
@@ -132,6 +133,8 @@ class JsonMergeTests(unittest.TestCase):
             self.assertFalse(settings.is_symlink())
             self.assertEqual(json.loads(settings.read_text())["theme"],
                              json.loads((repo / "pi/settings.base.json").read_text())["theme"])
+            self.assertEqual(json.loads((home / ".claude/settings.json").read_text()),
+                             json.loads((repo / "claude/settings.base.json").read_text()))
             for directory in (".pi/agent", ".config/opencode"):
                 (home / directory / "skills").symlink_to(root / "worktree", target_is_directory=True)
             ignored = ("pi/.pi/agent/settings.json", "pi/.pi/agent/skills",
