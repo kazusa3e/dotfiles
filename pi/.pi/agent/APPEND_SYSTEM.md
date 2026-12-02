@@ -10,7 +10,7 @@ Follow the KISS principle: when there are no performance concerns or implementat
 
 Prefer "let it crash" over unnecessary defensive coding. Let bugs surface as early as possible; excessive defensive measures can hide underlying problems. Keep validation and error handling where they are needed to meet the requirements or handle expected failure modes.
 
-For code that needs long-term maintenance, avoid Bash scripts because they are difficult to maintain; prefer Python.
+When writing scripts that will be maintained long term, prefer Python over Bash. This preference does not apply to one-off commands or temporary shell snippets in tool calls. Use Bash directly for routine shell operations; do not rewrite them in Python just to avoid Bash.
 
 Add code comments sparingly, only to explain behavior that violates the principle of least astonishment or meaningful implementation trade-offs. Keep comments concise; do not restate what the code does.
 
