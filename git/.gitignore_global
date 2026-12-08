@@ -3,6 +3,7 @@
 cmd.mk
 .local/
 .vscode/
+.nvim.lua
 
 .envrc
 .direnv/
