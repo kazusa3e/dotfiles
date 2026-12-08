@@ -53,15 +53,14 @@ FZF_CTRL_R_COMMAND='' try_eval fzf --zsh
 try_eval zoxide init zsh --cmd j
 
 # history
-export HISTFILE="$HOME/.zsh_history"
-export HISTSIZE=10000
-export SAVEHIST=$HISTSIZE
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=10000
+SAVEHIST=$HISTSIZE
 setopt EXTENDED_HISTORY                 # save timestamp of command in history
 setopt HIST_IGNORE_ALL_DUPS             # overwrite older history when dups occur
 setopt HIST_IGNORE_SPACE                # ignore commands that start with space
 setopt HIST_REDUCE_BLANKS               # remove superfluous blanks before recording entry
 setopt SHARE_HISTORY                    # share history across all sessions
-setopt INC_APPEND_HISTORY_TIME          # append history with timestamp
 
 # npm
 path=($HOME/.local/share/npm-global/bin $path)
@@ -90,6 +89,13 @@ try_eval direnv hook zsh
 
 # atuin
 try_eval atuin init zsh --disable-ai --disable-up-arrow
+if (( $+functions[_zsh_autosuggest_strategy_atuin] )); then
+    ZSH_AUTOSUGGEST_STRATEGY=(atuin)
+    # Keep Zsh history in memory for Up and vi-mode navigation.
+    unset HISTFILE
+    SAVEHIST=0
+    unsetopt SHARE_HISTORY INC_APPEND_HISTORY INC_APPEND_HISTORY_TIME
+fi
 
 # Load plugins after widgets and hooks have been configured.
 for share in $plugin_dirs; do
